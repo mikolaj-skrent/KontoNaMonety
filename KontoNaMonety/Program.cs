@@ -22,6 +22,14 @@ namespace KontoNaMonety
             WyswietlStanKonta(kontoBankowe, "dla konta bankowego");
             automat.WyswietlNumerKonta(kontoBankowe);
             Console.WriteLine("-----------------------");
+            kontoBankowe.PokazHistorieWplat();
+            Console.WriteLine("-----------------------");
+            Console.WriteLine("-----------------------");
+            Console.WriteLine("KONIEC PIERWSZEGO KONTA");
+            Console.WriteLine("-----------------------");
+            Console.WriteLine("-----------------------");
+
+
 
             automat.WrzucMonete(kontoTestowe, "2");
             automat.WrzucMonete(kontoTestowe, "1");
@@ -29,14 +37,30 @@ namespace KontoNaMonety
             WyswietlStanKonta(kontoTestowe, "dla konta testowego");
             automat.WyswietlNumerKonta(kontoTestowe);
             Console.WriteLine("-----------------------");
+            kontoTestowe.PokazHistorieWplat();
+            Console.WriteLine("-----------------------");
+            Console.WriteLine("-----------------------");
+            Console.WriteLine("KONIEC DRUGIEGO KONTA");
+            Console.WriteLine("-----------------------");
+            Console.WriteLine("-----------------------");
+
             Console.WriteLine("Łączna ilość monet:");
             automat.PokazMonety();
         }
+
+
+
+        decimal[] historiaWplat = new decimal[1];
+        List<decimal> ListaHistoriWplat = new List<decimal>();
 
         static void WyswietlStanKonta(KontoNaMonety kontoBankowe, string opis)
         {
             Console.WriteLine("Stan konta " + opis + ": " + kontoBankowe.StanKonta().ToString("F2") + " zł");
         }
+
+
+
+        
     }
 }
 

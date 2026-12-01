@@ -21,6 +21,7 @@ namespace KontoNaMonety
         public void Wplac(decimal kwota)
         {
             _saldo += kwota;
+            _historiaWplat.Add(kwota);
         }
 
         public decimal StanKonta()
@@ -32,6 +33,15 @@ namespace KontoNaMonety
         {
             _ostatniNumerKonta++;
             _numer = _ostatniNumerKonta.ToString();
+        }
+
+        public void PokazHistorieWplat()
+        {
+            Console.WriteLine("Historia wpłat:");
+            for (int i = 0; i < _historiaWplat.Count; i++)
+            {
+                Console.WriteLine($"Wpłata {i + 1}: {_historiaWplat[i]} zł ");
+            }
         }
     }
 
