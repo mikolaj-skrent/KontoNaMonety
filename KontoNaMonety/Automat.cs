@@ -5,7 +5,7 @@ namespace KontoNaMonety
     internal class Automat
     {
 
-        private static int _ostatniNumerKonta = 0;
+        
         private int monety5zl = 0;
         private int monety2zl = 0;
         private int monety1zl = 0;
@@ -51,6 +51,7 @@ namespace KontoNaMonety
             if (przyjmowaneMonety.Contains(wartosc))
             {
                 Console.WriteLine("Moneta przyjęta: " + wartosc + " zł.");
+                kontoBankowe.Wplac(wartosc);
                 switch (wartosc)
                 {
                     case 5:
@@ -86,13 +87,7 @@ namespace KontoNaMonety
 
         // autmoatyczne dodawanie numeru konta do kazdego z kont bankowych
         public void WyswietlNumerKonta(KontoNaMonety kontoBankowe)
-        {
-            if (string.IsNullOrEmpty(kontoBankowe.Numer))
-            {
-                _ostatniNumerKonta++;
-                kontoBankowe.Numer = _ostatniNumerKonta.ToString();
-            }
-
+        { 
             Console.WriteLine("Numer konta: " + kontoBankowe.Numer);
         }
     }

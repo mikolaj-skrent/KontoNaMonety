@@ -8,14 +8,10 @@ namespace KontoNaMonety
     {
         //private decimal[] _historiaWplat = new decimal[5];
         private List<decimal> _historiaWplat = new List<decimal>();
+
+        private static int _ostatniNumerKonta = 0;
         private decimal _saldo;
         private string _numer;
-
-        public decimal Saldo
-        {
-            get { return _saldo; }
-            private set { _saldo = value; }
-        }
 
         public string Numer
         {
@@ -30,6 +26,12 @@ namespace KontoNaMonety
         public decimal StanKonta()
         {
             return _saldo;
+        }
+
+        public KontoNaMonety()
+        {
+            _ostatniNumerKonta++;
+            _numer = _ostatniNumerKonta.ToString();
         }
     }
 

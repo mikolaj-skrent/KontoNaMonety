@@ -35,7 +35,7 @@ namespace KontoNaMonety
 
         static void WyswietlStanKonta(KontoNaMonety kontoBankowe, string opis)
         {
-            Console.WriteLine("Stan konta " + opis + ": " + kontoBankowe.Saldo.ToString("F2") + " zł");
+            Console.WriteLine("Stan konta " + opis + ": " + kontoBankowe.StanKonta().ToString("F2") + " zł");
         }
     }
 }
