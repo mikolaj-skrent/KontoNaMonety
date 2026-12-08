@@ -11,11 +11,17 @@ namespace KontoNaMonety
 
             KontoNaMonety kontoTestowe = new KontoNaMonety();
             Automat automat = new Automat();
-
+            Console.WriteLine("-----------------------");
+            Console.WriteLine("-----------------------");
+            Console.WriteLine("START PIERWSZEGO KONTA");
+            Console.WriteLine("-----------------------");
+            Console.WriteLine("-----------------------");
             automat.WrzucMonete(kontoBankowe, "0.5");
             automat.WrzucMonete(kontoBankowe, "0.2");
             automat.WrzucMonete(kontoBankowe, "0.1");
-            automat.WrzucMonete(kontoBankowe, "5");
+            Console.WriteLine("-----------------------");
+            automat.WrzucMonety(kontoBankowe, "5 5 5 5");
+            Console.WriteLine("-----------------------");
             automat.WrzucMonete(kontoBankowe, "2");
             automat.WrzucMonete(kontoBankowe, "abc"); // zły odczyt nominału monety
             automat.WrzucMonete(kontoBankowe, "7"); // moneta nie jest zgodna z nominałami, które przyjmuje automat i nie zostaje ona dodana do konta bankowego
@@ -30,10 +36,16 @@ namespace KontoNaMonety
             Console.WriteLine("-----------------------");
 
 
-
+            Console.WriteLine("-----------------------");
+            Console.WriteLine("-----------------------");
+            Console.WriteLine("START DRUGIEGO KONTA");
+            Console.WriteLine("-----------------------");
+            Console.WriteLine("-----------------------");
             automat.WrzucMonete(kontoTestowe, "2");
             automat.WrzucMonete(kontoTestowe, "1");
+            Console.WriteLine("-----------------------");
             automat.WrzucMonety(kontoTestowe, "5 0.5 7 abc 0.1");
+            Console.WriteLine("-----------------------");
             WyswietlStanKonta(kontoTestowe, "dla konta testowego");
             automat.WyswietlNumerKonta(kontoTestowe);
             Console.WriteLine("-----------------------");

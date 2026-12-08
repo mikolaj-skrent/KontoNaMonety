@@ -29,9 +29,6 @@ namespace KontoNaMonety
             Console.WriteLine("Łączna wartość monet: " + suma + " zł");
         }
 
-
-        private readonly decimal[] przyjmowaneMonety = [5, 2, 1, 0.5m, 0.2m, 0.1m];
-
         public bool WrzucMonete(KontoNaMonety kontoBankowe, string wartoscMonety)
         {
             bool czyUdanyParse = decimal.TryParse(wartoscMonety, CultureInfo.InvariantCulture, out decimal wartosc);
@@ -81,9 +78,8 @@ namespace KontoNaMonety
                     zwrocone++;
                 }
 
-                Console.WriteLine("Przyjęto: " + przyjete + ", zwrócono: " + zwrocone);
-
             }
+            Console.WriteLine("Przyjęto: " + przyjete + ", zwrócono: " + zwrocone);
         }
 
 
