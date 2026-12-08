@@ -5,32 +5,25 @@ namespace KontoNaMonety
     internal class Automat
     {
 
-        
-        private int monety5zl = 0;
-        private int monety2zl = 0;
-        private int monety1zl = 0;
-        private int monety50gr = 0;
-        private int monety20gr = 0;
-        private int monety10gr = 0;
+        private readonly decimal[] nominaly = [5, 2, 1, 0.5m, 0.2m, 0.1m];
+        private readonly int[] liczniki;
+
+        public Automat()
+        {
+            liczniki = new int[nominaly.Length];
+        }
+
 
         public void PokazMonety()
         {
             Console.WriteLine("Monety w automacie:");
 
-            Console.WriteLine("5 zł: " + monety5zl);
-            Console.WriteLine("2 zł: " + monety2zl);
-            Console.WriteLine("1 zł: " + monety1zl);
-            Console.WriteLine("0.50 zł: " + monety50gr);
-            Console.WriteLine("0.20 zł: " + monety20gr);
-            Console.WriteLine("0.10 zł: " + monety10gr);
-
-            decimal suma =
-                monety5zl * 5 +
-                monety2zl * 2 +
-                monety1zl * 1 +
-                monety50gr * 0.5m +
-                monety20gr * 0.2m +
-                monety10gr * 0.1m;
+            decimal suma = 0;
+            for (int i = 0; i < nominaly.Length; i++)
+            {
+                Console.WriteLine(nominaly[i].ToString("F2") + " zł: " + liczniki[i]);
+                suma += nominaly[i] * liczniki[i];
+            }
 
             Console.WriteLine("Łączna wartość monet: " + suma + " zł");
         }
@@ -48,36 +41,13 @@ namespace KontoNaMonety
                 return;
             }
 
-            if (przyjmowaneMonety.Contains(wartosc))
+            int indeks = Array.IndexOf(nominaly, wartosc);
+
+            if (indeks >= 0)
             {
                 Console.WriteLine("Moneta przyjęta: " + wartosc + " zł.");
                 kontoBankowe.Wplac(wartosc);
-                switch (wartosc)
-                {
-                    case 5:
-                        monety5zl++;
-                        break;
-
-                    case 2:
-                        monety2zl++;
-                        break;
-
-                    case 1:
-                        monety1zl++;
-                        break;
-
-                    case 0.5m:
-                        monety50gr++;
-                        break;
-
-                    case 0.2m:
-                        monety20gr++;
-                        break;
-
-                    case 0.1m:
-                        monety10gr++;
-                        break;
-                }
+                liczniki[indeks]++;
             }
             else
             {
