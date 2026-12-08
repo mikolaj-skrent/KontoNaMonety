@@ -7,6 +7,7 @@ namespace KontoNaMonety
 
         private readonly decimal[] nominaly = [5, 2, 1, 0.5m, 0.2m, 0.1m];
         private readonly int[] liczniki;
+        private const int Pojemnosc = 4;
 
         public Automat()
         {
@@ -31,29 +32,66 @@ namespace KontoNaMonety
 
         private readonly decimal[] przyjmowaneMonety = [5, 2, 1, 0.5m, 0.2m, 0.1m];
 
-        public void WrzucMonete(KontoNaMonety kontoBankowe, string wartoscMonety)
+        public bool WrzucMonete(KontoNaMonety kontoBankowe, string wartoscMonety)
         {
             bool czyUdanyParse = decimal.TryParse(wartoscMonety, CultureInfo.InvariantCulture, out decimal wartosc);
 
             if (!czyUdanyParse)
             {
                 Console.WriteLine("Nieudany odczyt monety.");
-                return;
+                return false;
             }
 
             int indeks = Array.IndexOf(nominaly, wartosc);
-
             if (indeks >= 0)
             {
+                if (liczniki[indeks] >= Pojemnosc)
+                {
+                    Console.WriteLine("Brak miejsca na monetę: " + wartosc + " zł. --- ZWROT");
+                    return false;
+                }
+
+
                 Console.WriteLine("Moneta przyjęta: " + wartosc + " zł.");
                 kontoBankowe.Wplac(wartosc);
                 liczniki[indeks]++;
+                return true;
             }
             else
             {
                 Console.WriteLine("Zła moneta: " + wartosc + " zł.");
+                return false;
             }
         }
+
+         public void WrzucMonety(KontoNaMonety kontoBankowe, string monety)
+        {
+            int zwrocone = 0;
+            int przyjete = 0;
+
+
+            foreach (string moneta in monety.Split(' ', StringSplitOptions.RemoveEmptyEntries))
+            {
+                if (WrzucMonete(kontoBankowe, moneta))
+                {
+                    przyjete++;
+                }
+                else
+                {
+                    zwrocone++;
+                }
+
+                Console.WriteLine("Przyjęto: " + przyjete + ", zwrócono: " + zwrocone);
+
+            }
+        }
+
+
+
+
+
+
+
 
         // autmoatyczne dodawanie numeru konta do kazdego z kont bankowych
         public void WyswietlNumerKonta(KontoNaMonety kontoBankowe)

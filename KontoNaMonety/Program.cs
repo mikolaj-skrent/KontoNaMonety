@@ -33,7 +33,7 @@ namespace KontoNaMonety
 
             automat.WrzucMonete(kontoTestowe, "2");
             automat.WrzucMonete(kontoTestowe, "1");
-            automat.WrzucMonete(kontoTestowe, "0.5");
+            automat.WrzucMonety(kontoTestowe, "5 0.5 7 abc 0.1");
             WyswietlStanKonta(kontoTestowe, "dla konta testowego");
             automat.WyswietlNumerKonta(kontoTestowe);
             Console.WriteLine("-----------------------");
